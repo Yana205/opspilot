@@ -24,6 +24,16 @@ ENV NODE_ENV=production \
     PORT=3000 \
     HOSTNAME=0.0.0.0
 
+# Harden the runtime image:
+# - apply the security fixes Alpine has published since the base image was built
+# - remove npm, corepack and yarn. The server runs with plain `node`, and the
+#   package managers bundle their own dependencies (for example node-tar), which
+#   would otherwise have to be patched on the base image's schedule, not ours.
+RUN apk upgrade --no-cache \
+ && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+           /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
+           /usr/local/bin/yarn /usr/local/bin/yarnpkg /opt/yarn-* /root/.npm
+
 # The standalone output already contains the traced node_modules and ./runbooks.
 COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
