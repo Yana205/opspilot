@@ -1,0 +1,13 @@
+.env*
+!.env.example
+node_modules
+.next
+
+# build output and generated files
+*.tsbuildinfo
+next-env.d.ts
+coverage
+.vercel
+.DS_Store
+# written by `next dev` for coding agents, not part of the project
+AGENTS.md

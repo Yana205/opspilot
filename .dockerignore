@@ -1,0 +1,15 @@
+.git
+.github
+.next
+node_modules
+.env*
+!.env.example
+docs
+tests
+evals
+coverage
+*.tsbuildinfo
+Dockerfile
+.dockerignore
+README.md
+AGENTS.md
