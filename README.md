@@ -5,7 +5,7 @@
 [![ci](https://github.com/Yana205/opspilot/actions/workflows/ci.yml/badge.svg)](https://github.com/Yana205/opspilot/actions/workflows/ci.yml)
 [![docker](https://github.com/Yana205/opspilot/actions/workflows/docker.yml/badge.svg)](https://github.com/Yana205/opspilot/actions/workflows/docker.yml)
 
-Live demo: https://opspilot-yana.vercel.app (runs on the simulated model with no key, and on Gemini when a key is configured)
+Live demo: https://opspilot-yana205.vercel.app (runs on the simulated model with no key, and on Gemini when a key is configured)
 
 ![The OpsPilot console during a run: the agent graph, the activity feed and the evidence panel](docs/img/run-live-graph.jpg)
 
@@ -258,3 +258,8 @@ docs/               architecture, decisions, evals, PRD, screenshots, eval resul
 - [Product requirements](docs/PRD.md)
 
 MIT licensed. Built by Yana Ifraimov.
+
+## Related projects
+
+- [opspilot-agent-py](https://github.com/Yana205/opspilot-agent-py): the same agent graph as a Python service (LangGraph, FastAPI, Pydantic, MCP).
+- [opspilot-platform](https://github.com/Yana205/opspilot-platform): Terraform for AWS EKS, a Helm chart, Argo CD GitOps and GitHub Actions for running this app on Kubernetes.
