@@ -57,21 +57,34 @@ jobs:
           docker logs opspilot
           exit 1
 
-      - name: Scan the image with Trivy
-        uses: aquasecurity/trivy-action@0.33.1
+      # Two passes over the same image. The first writes a SARIF report for the
+      # Security tab and never fails, so findings are always uploaded. The second
+      # is the gate: a readable table in the job log, and a non-zero exit on any
+      # fixable CRITICAL or HIGH finding.
+      - name: Trivy report (SARIF)
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: opspilot:scan
           format: sarif
           output: trivy.sarif
           severity: CRITICAL,HIGH
           ignore-unfixed: true
-          exit-code: "1"
+          exit-code: "0"
 
       - name: Upload scan results
-        if: always()
+        if: always() && hashFiles('trivy.sarif') != ''
         uses: github/codeql-action/upload-sarif@v3
         with:
           sarif_file: trivy.sarif
+
+      - name: Trivy gate (fails on fixable CRITICAL or HIGH)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: opspilot:scan
+          format: table
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
 
       - name: Log in to GHCR
         if: github.event_name != 'pull_request'

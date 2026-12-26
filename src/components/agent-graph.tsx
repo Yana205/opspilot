@@ -62,7 +62,8 @@ const EDGES: Edge[] = [
   {
     from: "approval",
     to: "reporter",
-    d: `M${col(5)} ${ROW + H / 2 + 4} C ${col(5)} 214, ${col(8)} 214, ${col(8)} ${ROW + H / 2 + 6}`,
+    // Leaves and lands off centre so it does not run through the captions under the two nodes.
+    d: `M${col(5) + 42} ${ROW + H / 2 + 4} C ${col(5) + 42} 214, ${col(8) - 42} 214, ${col(8) - 42} ${ROW + H / 2 + 6}`,
     label: { text: "rejected: nothing runs", x: (col(5) + col(8)) / 2, y: 206 },
     dashed: true,
   },
